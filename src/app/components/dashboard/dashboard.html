@@ -1,0 +1,140 @@
+<div class="row mb-4">
+  <div class="col-12">
+    <h1 class="display-4">
+      <i class="bi bi-speedometer2 text-primary"></i>
+      Tableau de bord
+    </h1>
+    <p class="lead text-muted">Vue d'ensemble du système de gestion RH</p>
+    <hr>
+  </div>
+</div>
+
+<!-- Cartes statistiques -->
+<div class="row g-4 mb-4">
+
+  <!-- Total Employés -->
+  <div class="col-md-6 col-lg-3">
+    <div class="card text-white bg-primary h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="card-subtitle mb-2 text-white-50">Total Employés</h6>
+            <h2 class="card-title mb-0">{{ employeeCount }}</h2>
+          </div>
+          <i class="bi bi-people fs-1 opacity-50"></i>
+        </div>
+      </div>
+      <div class="card-footer bg-primary bg-opacity-75">
+        <a routerLink="/employees" class="text-white text-decoration-none">
+          Voir tous <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Total Départements -->
+  <div class="col-md-6 col-lg-3">
+    <div class="card text-white bg-success h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="card-subtitle mb-2 text-white-50">Départements</h6>
+            <h2 class="card-title mb-0">{{ departmentCount }}</h2>
+          </div>
+          <i class="bi bi-diagram-3 fs-1 opacity-50"></i>
+        </div>
+      </div>
+      <div class="card-footer bg-success bg-opacity-75">
+        <a routerLink="/departments" class="text-white text-decoration-none">
+          Voir tous <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Employés Actifs -->
+  <div class="col-md-6 col-lg-3">
+    <div class="card text-white bg-info h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="card-subtitle mb-2 text-white-50">Actifs</h6>
+            <h2 class="card-title mb-0">{{ activeEmployees }}</h2>
+          </div>
+          <i class="bi bi-person-check fs-1 opacity-50"></i>
+        </div>
+      </div>
+      <div class="card-footer bg-info bg-opacity-75">
+        <small class="text-white">Employés en service</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- En congé -->
+  <div class="col-md-6 col-lg-3">
+    <div class="card text-white bg-warning h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h6 class="card-subtitle mb-2 text-white-50">En congé</h6>
+            <h2 class="card-title mb-0">{{ onLeaveEmployees }}</h2>
+          </div>
+          <i class="bi bi-calendar-x fs-1 opacity-50"></i>
+        </div>
+      </div>
+      <div class="card-footer bg-warning bg-opacity-75">
+        <small class="text-white">Employés absents</small>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Chargement -->
+<div *ngIf="loading" class="text-center py-5">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Chargement...</span>
+  </div>
+</div>
+
+<!-- Erreur -->
+<div *ngIf="error" class="alert alert-danger" role="alert">
+  <i class="bi bi-exclamation-triangle me-2"></i>
+  {{ error }}
+</div>
+
+<!-- Actions rapides -->
+<div class="row mt-4">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">
+          <i class="bi bi-lightning-charge me-2"></i>
+          Actions rapides
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <a routerLink="/employees/new" class="btn btn-outline-primary w-100">
+              <i class="bi bi-person-plus me-2"></i>
+              Ajouter un employé
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a routerLink="/departments/new" class="btn btn-outline-success w-100">
+              <i class="bi bi-plus-circle me-2"></i>
+              Créer un département
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a routerLink="/employees" class="btn btn-outline-info w-100">
+              <i class="bi bi-list-ul me-2"></i>
+              Liste complète
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
