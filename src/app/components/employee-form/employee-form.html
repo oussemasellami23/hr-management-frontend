@@ -1,1 +1,266 @@
-<p>employee-form works!</p>
+<div class="container">
+
+  <!-- En-tête -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
+          <li class="breadcrumb-item"><a routerLink="/employees">Employés</a></li>
+          <li class="breadcrumb-item active">{{ isEditMode ? 'Modifier' : 'Ajouter' }}</li>
+        </ol>
+      </nav>
+      <h1 class="display-5">
+        <i class="bi" [ngClass]="isEditMode ? 'bi-pencil-square' : 'bi-person-plus'"
+           class="text-primary me-2"></i>
+        {{ isEditMode ? 'Modifier l\'employé' : 'Nouvel Employé' }}
+      </h1>
+      <hr>
+    </div>
+  </div>
+
+  <!-- Chargement -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="error" class="alert alert-danger" role="alert">
+    <i class="bi bi-exclamation-triangle me-2"></i>
+    {{ error }}
+  </div>
+
+  <!-- Message de succès -->
+  <div *ngIf="success" class="alert alert-success" role="alert">
+    <i class="bi bi-check-circle me-2"></i>
+    {{ success }}
+  </div>
+
+  <!-- Formulaire -->
+  <div *ngIf="!loading" class="row">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">
+            <i class="bi bi-person-vcard me-2"></i>
+            Informations de l'employé
+          </h5>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="onSubmit()" #employeeForm="ngForm">
+
+            <!-- Prénom et Nom -->
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="firstName" class="form-label">Prénom *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="firstName"
+                  name="firstName"
+                  [(ngModel)]="employee.firstName"
+                  required
+                  minlength="2"
+                  maxlength="50"
+                  #firstName="ngModel"
+                  [ngClass]="{'is-invalid': firstName.invalid && firstName.touched}">
+                <div class="invalid-feedback" *ngIf="firstName.errors?.['required']">
+                  Le prénom est obligatoire
+                </div>
+                <div class="invalid-feedback" *ngIf="firstName.errors?.['minlength']">
+                  Le prénom doit contenir au moins 2 caractères
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="lastName" class="form-label">Nom *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="lastName"
+                  name="lastName"
+                  [(ngModel)]="employee.lastName"
+                  required
+                  minlength="2"
+                  maxlength="50"
+                  #lastName="ngModel"
+                  [ngClass]="{'is-invalid': lastName.invalid && lastName.touched}">
+                <div class="invalid-feedback" *ngIf="lastName.errors?.['required']">
+                  Le nom est obligatoire
+                </div>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email *</label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-envelope"></i>
+                </span>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  name="email"
+                  [(ngModel)]="employee.email"
+                  required
+                  email
+                  #emailField="ngModel"
+                  [ngClass]="{'is-invalid': emailField.invalid && emailField.touched}">
+                <div class="invalid-feedback" *ngIf="emailField.errors?.['required']">
+                  L'email est obligatoire
+                </div>
+                <div class="invalid-feedback" *ngIf="emailField.errors?.['email']">
+                  L'email n'est pas valide
+                </div>
+              </div>
+            </div>
+
+            <!-- Téléphone -->
+            <div class="mb-3">
+              <label for="phone" class="form-label">Téléphone</label>
+              <div class="input-group">
+                <span class="input-group-text">
+                  <i class="bi bi-telephone"></i>
+                </span>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="phone"
+                  name="phone"
+                  [(ngModel)]="employee.phone"
+                  pattern="[0-9]{10}"
+                  #phone="ngModel"
+                  placeholder="0612345678"
+                  [ngClass]="{'is-invalid': phone.invalid && phone.touched}">
+                <div class="invalid-feedback">
+                  Le téléphone doit contenir 10 chiffres
+                </div>
+              </div>
+            </div>
+
+            <!-- Poste et Salaire -->
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="position" class="form-label">Poste</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="position"
+                  name="position"
+                  [(ngModel)]="employee.position"
+                  placeholder="Ex: Développeur Full Stack">
+              </div>
+              <div class="col-md-6">
+                <label for="salary" class="form-label">Salaire (€)</label>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-currency-euro"></i>
+                  </span>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="salary"
+                    name="salary"
+                    [(ngModel)]="employee.salary"
+                    min="0"
+                    step="100"
+                    placeholder="5000">
+                </div>
+              </div>
+            </div>
+
+            <!-- Date d'embauche et Statut -->
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="hireDate" class="form-label">Date d'embauche</label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="hireDate"
+                  name="hireDate"
+                  [(ngModel)]="employee.hireDate">
+              </div>
+              <div class="col-md-6">
+                <label for="status" class="form-label">Statut</label>
+                <select
+                  class="form-select"
+                  id="status"
+                  name="status"
+                  [(ngModel)]="employee.status">
+                  <option value="ACTIF">Actif</option>
+                  <option value="INACTIF">Inactif</option>
+                  <option value="EN_CONGE">En congé</option>
+                  <option value="LICENCIE">Licencié</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Département -->
+            <div class="mb-4">
+              <label for="department" class="form-label">Département</label>
+              <select
+                class="form-select"
+                id="department"
+                name="departmentId"
+                [(ngModel)]="selectedDepartmentId">
+                <option [ngValue]="null">-- Aucun département --</option>
+                <option *ngFor="let dept of departments" [ngValue]="dept.id">
+                  {{ dept.name }}
+                </option>
+              </select>
+            </div>
+
+            <!-- Boutons -->
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-outline-secondary" routerLink="/employees">
+                <i class="bi bi-arrow-left me-2"></i>
+                Retour
+              </button>
+              <div>
+                <button type="button" class="btn btn-secondary me-2" (click)="resetForm()">
+                  <i class="bi bi-x-lg me-2"></i>
+                  Réinitialiser
+                </button>
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  [disabled]="employeeForm.invalid || submitting">
+                  <span *ngIf="submitting" class="spinner-border spinner-border-sm me-2"></span>
+                  <i *ngIf="!submitting" class="bi" [ngClass]="isEditMode ? 'bi-check-lg' : 'bi-plus-lg'" class="me-2"></i>
+                  {{ isEditMode ? 'Enregistrer' : 'Ajouter' }}
+                </button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte info -->
+    <div class="col-lg-4">
+      <div class="card bg-light">
+        <div class="card-body">
+          <h6 class="card-title">
+            <i class="bi bi-info-circle me-2"></i>
+            Informations
+          </h6>
+          <hr>
+          <p class="small text-muted">
+            <i class="bi bi-asterisk text-danger"></i> Les champs marqués d'un astérisque sont obligatoires.
+          </p>
+          <p class="small text-muted">
+            <i class="bi bi-envelope me-1"></i> L'email doit être unique pour chaque employé.
+          </p>
+          <p class="small text-muted">
+            <i class="bi bi-telephone me-1"></i> Le téléphone doit contenir exactement 10 chiffres.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

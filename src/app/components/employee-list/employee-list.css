@@ -1,0 +1,15 @@
+.table th {
+  white-space: nowrap;
+}
+
+.btn-group .btn {
+  padding: 0.25rem 0.5rem;
+}
+
+.badge {
+  font-size: 0.85rem;
+}
+
+tr:hover {
+  cursor: pointer;
+}
